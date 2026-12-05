@@ -6,8 +6,11 @@ import { readSelection } from '../lib/selection.js';
 // ---------- Environment ----------
 // `ext` is null when the page is opened outside the extension (handy for UI work).
 const ext = globalThis.chrome?.storage ? globalThis.chrome : null;
+// boot.js already set the view class before the first paint; re-check here in case it guessed wrong.
+const root = document.documentElement;
 const isPopup = !!ext?.extension?.getViews?.({ type: 'popup' })?.includes(window);
-document.documentElement.classList.add(isPopup ? 'view-popup' : 'view-side');
+root.classList.toggle('view-popup', isPopup);
+root.classList.toggle('view-side', !isPopup);
 
 const store = {
   async get(keys) {
@@ -51,7 +54,10 @@ const els = {
   selInfo: $('selInfo'),
   copyTextBtn: $('copyTextBtn'),
   clearBtn: $('clearBtn'),
-  tiles: $('tiles'),
+  miniStats: $('miniStats'),
+  avgWord: $('avgWord'),
+  avgSentence: $('avgSentence'),
+  lineCount: $('lineCount'),
   readScore: $('readScore'),
   readLabel: $('readLabel'),
   readHint: $('readHint'),
@@ -77,26 +83,25 @@ let stats = computeStats('');
 const RING_LENGTH = 2 * Math.PI * 52;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---------- Tiles ----------
-const TILES = [
+// ---------- Key stats (shown in the hero card, visible without scrolling) ----------
+const MINI_STATS = [
   { label: 'Characters', value: (s) => s.characters, fmt: formatNumber },
   { label: 'No spaces', value: (s) => s.charactersNoSpaces, fmt: formatNumber },
   { label: 'Sentences', value: (s) => s.sentences, fmt: formatNumber },
   { label: 'Paragraphs', value: (s) => s.paragraphs, fmt: formatNumber },
   { label: 'Unique words', value: (s) => s.uniqueWords, fmt: formatNumber },
-  { label: 'Avg word', value: (s) => s.avgWordLength, fmt: (v) => (v ? `${formatDecimal(v)} ch` : '—') },
   { label: 'Reading time', value: (s) => s.readingTimeSec, fmt: formatDuration },
   { label: 'Speaking time', value: (s) => s.speakingTimeSec, fmt: formatDuration },
-  { label: 'Avg sentence', value: (s) => s.avgSentenceLength, fmt: (v) => (v ? `${formatDecimal(v)} w` : '—') },
+  { label: 'Readability', value: (s) => s.readability?.score ?? 0, fmt: (v, s) => (s.readability ? String(v) : '—') },
 ];
 
-const tileEls = TILES.map((t) => {
-  const tile = document.createElement('div');
-  tile.className = 'tile';
-  tile.innerHTML = '<div class="tile-value"></div><div class="tile-label"></div>';
-  tile.lastElementChild.textContent = t.label;
-  els.tiles.append(tile);
-  return tile;
+const miniEls = MINI_STATS.map((m) => {
+  const el = document.createElement('div');
+  el.className = 'mini';
+  el.innerHTML = '<div class="mini-value"></div><div class="mini-label"></div>';
+  el.lastElementChild.textContent = m.label;
+  els.miniStats.append(el);
+  return el;
 });
 
 // ---------- Rendering ----------
@@ -119,7 +124,7 @@ function animateNumber(el, to) {
   el.dataset.value = to;
   el.dataset.len = String(Math.min(7, formatNumber(to).replace(/\D/g, '').length));
   cancelAnimationFrame(el._raf);
-  if (reduceMotion || Math.abs(to - from) < 3) {
+  if (reduceMotion || root.classList.contains('booting') || Math.abs(to - from) < 3) {
     el.textContent = formatNumber(to);
     return;
   }
@@ -160,15 +165,21 @@ function renderHero() {
   }
 }
 
-function renderTiles() {
-  TILES.forEach((t, i) => {
-    const v = t.value(stats);
-    tileEls[i].firstElementChild.textContent = t.fmt(v);
-    tileEls[i].classList.toggle('zero', !v);
+function renderMiniStats() {
+  MINI_STATS.forEach((m, i) => {
+    const v = m.value(stats);
+    const text = m.fmt(v, stats);
+    miniEls[i].firstElementChild.textContent = text;
+    miniEls[i].title = `${m.label}: ${text}`;
+    miniEls[i].classList.toggle('zero', !v);
   });
 }
 
 function renderReadability() {
+  els.avgWord.textContent = stats.words ? `${formatDecimal(stats.avgWordLength)} chars` : '—';
+  els.avgSentence.textContent = stats.sentences ? `${formatDecimal(stats.avgSentenceLength)} words` : '—';
+  els.lineCount.textContent = formatNumber(stats.lines);
+
   const r = stats.readability;
   if (!r) {
     els.readScore.textContent = '—';
@@ -211,7 +222,7 @@ function renderModeExtras() {
 
 function renderAll() {
   renderHero();
-  renderTiles();
+  renderMiniStats();
   renderReadability();
   renderTopWords();
 }
@@ -434,8 +445,12 @@ els.timerReset.addEventListener('click', () => {
 // ---------- Theme ----------
 const THEMES = ['auto', 'light', 'dark'];
 function applyTheme() {
-  if (state.theme === 'auto') delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = state.theme;
+  if (state.theme === 'auto') delete root.dataset.theme;
+  else root.dataset.theme = state.theme;
+  // Mirror to localStorage so boot.js can apply it synchronously next time.
+  try {
+    localStorage.setItem('countwise:theme', JSON.stringify(state.theme));
+  } catch {}
   for (const svg of els.themeBtn.querySelectorAll('svg')) svg.toggleAttribute('hidden', svg.dataset.icon !== state.theme);
   els.themeBtn.title = `Theme: ${state.theme}`;
 }
@@ -510,6 +525,8 @@ async function init() {
   renderModeExtras();
   stats = computeStats(state.text);
   renderAll();
+  // Turn transitions back on once the first frame is on screen.
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('booting')));
   await consumeIncoming();
   if (!isPopup || !state.text) els.input.focus();
 }
