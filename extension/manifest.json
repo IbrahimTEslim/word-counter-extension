@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Countwise — Word Counter & Text Stats",
+  "short_name": "Countwise",
+  "version": "1.0.0",
+  "description": "Count words, characters, sentences and reading time. Includes IELTS Task 1 and Task 2 modes with targets and an exam timer.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Countwise: count words",
+    "default_popup": "src/panel/panel.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "src/panel/panel.html"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "contextMenus", "sidePanel", "scripting", "activeTab"],
+  "commands": {
+    "count-selection": {
+      "suggested_key": { "default": "Alt+Shift+W", "mac": "Alt+Shift+W" },
+      "description": "Count words in the selected text"
+    }
+  }
+}
