@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Countwise</title>
+  <!-- Critical CSS, inline on purpose: the browser knows the popup's final size and
+       background on its very first layout, so it never flashes a small empty square. -->
+  <style>
+    html, body { margin: 0; width: 392px; height: 596px; background: #f5f6fa; }
+    html[data-theme="dark"], html[data-theme="dark"] body { background: #0e1016; }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]), html:not([data-theme="light"]) body { background: #0e1016; }
+    }
+    /* Popups can't be taller than 600px, so a taller viewport means the side panel. */
+    @media (min-height: 620px) {
+      html, body { width: auto; height: 100%; }
+    }
+  </style>
   <script src="boot.js"></script>
   <link rel="stylesheet" href="panel.css">
   <link rel="modulepreload" href="../lib/stats.js">

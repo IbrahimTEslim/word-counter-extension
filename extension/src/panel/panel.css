@@ -81,11 +81,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Popup size is plain CSS (no script), so the popup opens at its final size.
-   Popups can't be taller than 600px, so a taller viewport means the side panel. */
-body { width: 392px; height: 596px; }
+/* Popup vs side panel sizing lives in the inline <style> in panel.html. */
 @media (min-height: 620px) {
-  body { width: auto; height: 100vh; }
   .editor textarea { height: 34vh; min-height: 180px; resize: vertical; }
 }
 
