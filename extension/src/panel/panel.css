@@ -81,8 +81,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.view-popup body { width: 392px; height: 596px; }
-.view-side body { height: 100vh; }
+/* Popup size is plain CSS (no script), so the popup opens at its final size.
+   Popups can't be taller than 600px, so a taller viewport means the side panel. */
+body { width: 392px; height: 596px; }
+@media (min-height: 620px) {
+  body { width: auto; height: 100vh; }
+  .editor textarea { height: 34vh; min-height: 180px; resize: vertical; }
+}
 
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -382,7 +387,6 @@ svg { flex: none; }
   font-size: 14px;
   line-height: 1.6;
 }
-.view-side .editor textarea { height: 34vh; min-height: 180px; resize: vertical; }
 .editor textarea::placeholder { color: var(--faint); }
 
 .editor-bar {

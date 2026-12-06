@@ -6,11 +6,9 @@ import { readSelection } from '../lib/selection.js';
 // ---------- Environment ----------
 // `ext` is null when the page is opened outside the extension (handy for UI work).
 const ext = globalThis.chrome?.storage ? globalThis.chrome : null;
-// boot.js already set the view class before the first paint; re-check here in case it guessed wrong.
 const root = document.documentElement;
+// Only used for behaviour (e.g. the "open side panel" button); layout is decided in CSS.
 const isPopup = !!ext?.extension?.getViews?.({ type: 'popup' })?.includes(window);
-root.classList.toggle('view-popup', isPopup);
-root.classList.toggle('view-side', !isPopup);
 
 const store = {
   async get(keys) {
