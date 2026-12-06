@@ -523,8 +523,8 @@ async function init() {
   renderModeExtras();
   stats = computeStats(state.text);
   renderAll();
-  // Turn transitions back on once the first frame is on screen.
-  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('booting')));
+  // Reveal the filled-in content. It was display:none until now, so nothing animates in.
+  root.classList.remove('booting');
   await consumeIncoming();
   if (!isPopup || !state.text) els.input.focus();
 }

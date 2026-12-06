@@ -21,7 +21,7 @@
 
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 14px rgba(16, 24, 40, 0.05);
   --radius: 14px;
-  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Inter", Roboto, sans-serif;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
   color-scheme: light;
 }
 
@@ -159,7 +159,7 @@ svg { flex: none; }
   background: var(--surface);
   color: var(--muted);
   font-size: 12px;
-  font-weight: 560;
+  font-weight: 600;
   white-space: nowrap;
   transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
@@ -199,7 +199,7 @@ svg { flex: none; }
   justify-content: space-between;
   margin-bottom: 10px;
 }
-.card-head h2 { margin: 0; font-size: 13px; font-weight: 650; }
+.card-head h2 { margin: 0; font-size: 13px; font-weight: 600; }
 
 /* No transitions or animations while the page first renders. */
 .booting *, .booting *::before, .booting *::after { transition: none !important; animation: none !important; }
@@ -231,7 +231,7 @@ svg { flex: none; }
 .mini { min-width: 0; }
 .mini-value {
   font-size: 15px;
-  font-weight: 680;
+  font-weight: 600;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -274,26 +274,26 @@ svg { flex: none; }
 }
 .big {
   font-size: 28px;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
 }
 .big[data-len="5"] { font-size: 22px; }
 .big[data-len="6"], .big[data-len="7"] { font-size: 18px; }
-.big-label { font-size: 11px; color: var(--muted); font-weight: 550; }
+.big-label { font-size: 11px; color: var(--muted); font-weight: 600; }
 
 .hero-side { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .eyebrow {
   font-size: 10.5px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--muted);
 }
 .headline {
   font-size: 16px;
-  font-weight: 680;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text);
   transition: color 0.3s;
@@ -316,7 +316,7 @@ svg { flex: none; }
 }
 .timer svg { width: 15px; height: 15px; }
 .timer-time {
-  font-weight: 650;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--text);
   min-width: 40px;
@@ -326,7 +326,7 @@ svg { flex: none; }
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 12px;
-  font-weight: 620;
+  font-weight: 600;
   background: var(--accent-soft);
   color: var(--accent-text);
 }
@@ -348,7 +348,7 @@ svg { flex: none; }
   gap: 8px;
   padding: 10px 12px;
 }
-.cg-label { font-weight: 650; font-size: 12.5px; margin-right: 2px; }
+.cg-label { font-weight: 600; font-size: 12.5px; margin-right: 2px; }
 .custom-goal select,
 .custom-goal input {
   height: 30px;
@@ -405,7 +405,7 @@ svg { flex: none; }
   background: transparent;
   color: var(--muted);
   font-size: 12px;
-  font-weight: 560;
+  font-weight: 600;
   transition: background 0.15s, color 0.15s;
 }
 .ghost-btn:hover { background: var(--surface-2); color: var(--text); }
@@ -433,7 +433,7 @@ svg { flex: none; }
 .read-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .read-score {
   font-size: 28px;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   min-width: 44px;
@@ -475,7 +475,7 @@ svg { flex: none; }
   font-size: 12px;
   color: var(--muted);
 }
-.read-extra b { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; margin-left: 3px; }
+.read-extra b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; margin-left: 3px; }
 
 /* ---------- Top words ---------- */
 .top-words { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
@@ -486,7 +486,7 @@ svg { flex: none; }
   gap: 10px;
   font-size: 12.5px;
 }
-.tw-word { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 550; }
+.tw-word { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .tw-bar { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
 .tw-bar i {
   display: block;
@@ -526,7 +526,7 @@ svg { flex: none; }
   padding: 4px 9px;
   background: rgba(255, 255, 255, 0.1);
   color: #b9baff;
-  font-weight: 650;
+  font-weight: 600;
   font-size: 12px;
 }
 .toast button:hover { background: rgba(255, 255, 255, 0.16); }

@@ -44,7 +44,10 @@ npm install         # installs the dev dependencies (Vitest) locally
 npm test            # run the unit tests once
 npm run test:watch  # re-run the tests on every save
 npm run icons       # regenerate extension/icons/*.png
+npm run package     # build dist/countwise-<version>.zip for the stores
 ```
+
+To publish an update, bump `"version"` in `extension/manifest.json`, run `npm run package`, and upload the new zip to the Chrome Web Store and Microsoft Edge Add-ons dashboards.
 
 ```
 extension/              ← load this folder in the browser
