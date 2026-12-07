@@ -1,70 +1,117 @@
-# Countwise: Word Counter & Text Stats
+<div align="center">
 
-A browser extension for Chrome, Edge, Brave, Opera and other Chromium browsers. It counts words and shows useful text statistics as you type. Built-in **IELTS** modes track the word minimums and include an exam timer.
+<img src="extension/icons/icon-128.png" width="88" alt="Countwise logo">
+
+# Countwise
+
+**A fast, private word counter for your browser.** It shows live text stats as you type, with built-in IELTS modes and an exam timer.
+
+[![Get it on Microsoft Edge Add-ons](https://img.shields.io/badge/Microsoft_Edge-Get_the_add--on-0078D7?style=for-the-badge&logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/countwise-%E2%80%94-word-counter-/cgljnphipafnnbaddnfopeeeambdhdka)
+
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-5b5cf0)
+![No tracking](https://img.shields.io/badge/data-stays_on_your_device-14a053)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+
+<img src="docs/popup-light.png" width="300" alt="Countwise in light mode, IELTS Task 2">
+&nbsp;&nbsp;
+<img src="docs/popup-dark.png" width="300" alt="Countwise in dark mode, IELTS Task 1">
+
+</div>
+
+---
+
+## Why Countwise?
+
+- **Instant.** Open it, paste or type, and the numbers update with every keystroke.
+- **Made for exams.** IELTS Task 1 and Task 2 modes show how many words you still need and include a countdown timer.
+- **Counts the right way.** Hyphenated words and contractions count as one word, and numbers count as words, matching IELTS rules.
+- **Private.** Works offline. Your text never leaves your browser.
+- **Any language.** Arabic, Chinese, Japanese and other languages count correctly, not just English.
 
 ## Features
 
-- **Live stats:** words, characters (with and without spaces), sentences, paragraphs, unique words, average word and sentence length, reading time and speaking time
-- **Readability:** Flesch reading ease score on a visual scale (for English text)
-- **Top words:** the words you use most, with common words like "the" filtered out
-- **Modes**
-  | Mode | Goal | Timer |
-  |---|---|---|
-  | Free | none | – |
-  | IELTS Task 1 | at least 150 words (recommended range 150–200) | 20 min |
-  | IELTS Task 2 | at least 250 words (recommended range 250–320) | 40 min |
-  | X post | up to 280 characters | – |
-  | Custom | at least or at most N words or characters | – |
-- **Three ways to count**
-  - Click the toolbar icon and paste or type
-  - Select text on any page, right-click and choose **Count words in "…"**. The side panel opens with that text loaded.
-  - Press **Alt+Shift+W** to count the current selection (you can change this at `chrome://extensions/shortcuts`)
-- **Side panel:** keep Countwise open next to the page you're working on
-- **Selection count:** select part of your text in the editor to count just that part
-- Light, dark and auto themes; the draft is saved automatically; undo after clearing; copy all stats in one click
-- Works with any language. Words are split with `Intl.Segmenter`, so Arabic, Chinese, Japanese and others count correctly.
+### Live stats
+Words · characters (with and without spaces) · sentences · paragraphs · unique words · reading time · speaking time · readability score · average word and sentence length · your most-used words
 
-**Counting rules:** hyphenated words (`well-known`) and contractions (`don't`) count as one word, and numbers (`2023`, `3.5`) count as words. These match the rules IELTS uses.
+### Modes
 
-## Install (development)
+| Mode | Goal | Timer |
+|---|---|---|
+| **Free** | none, just count | – |
+| **IELTS Task 1** | at least 150 words (recommended 150–200) | 20 min |
+| **IELTS Task 2** | at least 250 words (recommended 250–320) | 40 min |
+| **X post** | up to 280 characters | – |
+| **Custom** | at least or at most any number of words or characters | – |
 
-1. Clone this repo.
-2. Open `chrome://extensions` (or `edge://extensions`).
-3. Turn on **Developer mode**.
-4. Click **Load unpacked** and pick the **`extension/`** folder.
+A progress ring shows where you are. It turns green when you reach the minimum, violet above the recommended range, amber near a character limit, and red when you go over. The exam timer keeps running even if you close the popup.
 
-The extension itself has no build step. After editing files, click the reload icon on the extension card.
+### Four ways to count
+1. **Toolbar popup:** click the icon and paste or type.
+2. **Right-click:** select text on any page and choose **Count words in "…"**. The side panel opens with that text loaded.
+3. **Keyboard shortcut:** press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> to count the current selection. You can change it at `edge://extensions/shortcuts`.
+4. **Side panel:** keep Countwise open next to the page you're writing on.
 
-## Develop
+### Small touches
+- Select part of your text to see how many words that part has.
+- Light, dark or system theme.
+- Your draft is saved automatically, and **Clear** can be undone.
+- **Copy stats** copies a clean summary of all stats to the clipboard.
 
-The project is self-contained. Its dev tools install into its own `node_modules`, so nothing needs to be installed globally.
+## Install
+
+**Microsoft Edge:** [get it from Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/countwise-%E2%80%94-word-counter-/cgljnphipafnnbaddnfopeeeambdhdka).
+
+**Chrome, Brave, Opera and other Chromium browsers:** not on the Chrome Web Store yet. Until then, install it from source:
+
+1. Download or clone this repo.
+2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the **`extension/`** folder.
+
+## Privacy
+
+Countwise has no servers, no analytics and no tracking. Your text and settings are stored only in your browser's local extension storage.
+
+Why it asks for each permission:
+
+| Permission | Used for |
+|---|---|
+| `storage` | Saving your draft, mode and theme |
+| `contextMenus` | The right-click "Count words" menu item |
+| `sidePanel` | The side panel view |
+| `activeTab`, `scripting` | Reading the text you selected on the current page, only when you ask it to |
+
+## Development
+
+There's no build step for the extension itself: it's plain JavaScript, HTML and CSS. The project's dev tools install into its own `node_modules`, so nothing needs to be installed globally.
 
 ```bash
-npm install         # installs the dev dependencies (Vitest) locally
-npm test            # run the unit tests once
+npm install         # installs the dev tools (Vitest) locally
+npm test            # run the unit tests
 npm run test:watch  # re-run the tests on every save
 npm run icons       # regenerate extension/icons/*.png
 npm run package     # build dist/countwise-<version>.zip for the stores
 ```
 
-To publish an update, bump `"version"` in `extension/manifest.json`, run `npm run package`, and upload the new zip to the Chrome Web Store and Microsoft Edge Add-ons dashboards.
+After editing, click ↻ on the extension card in `edge://extensions` to reload it.
+
+### Project structure
 
 ```
-extension/              ← load this folder in the browser
-  manifest.json
-  icons/
-  src/
-    background.js       context menu, keyboard shortcut, opens the side panel
-    lib/stats.js        pure counting engine (tested)
-    lib/modes.js        modes and goal logic; add new modes here
-    lib/format.js       number and time formatting
-    lib/selection.js    reads the selected text from a page
-    panel/              UI shared by the popup and the side panel
-tests/                  Vitest unit tests
-scripts/make-icons.mjs  icon generator
+extension/                ← the extension; this is the folder you load in the browser
+├── manifest.json
+├── icons/
+└── src/
+    ├── background.js     right-click menu, keyboard shortcut, side panel
+    ├── lib/
+    │   ├── stats.js      counting engine (pure functions, unit-tested)
+    │   ├── modes.js      modes and goal logic; add new modes here
+    │   ├── format.js     number and time formatting
+    │   └── selection.js  reads the selected text from a page
+    └── panel/            UI shared by the popup and the side panel
+tests/                    Vitest unit tests
+scripts/                  icon generator and store packager (Node built-ins only)
+docs/                     screenshots
 ```
-
-The extension lives in its own folder so that `node_modules` is never loaded into the browser. Chrome refuses to load a folder that contains file names starting with `_`, and some packages ship files like that.
 
 ### Adding a mode
 
@@ -80,19 +127,25 @@ toefl: {
 },
 ```
 
-## Privacy
+### Releasing
 
-Countwise works entirely offline. Your text stays in your browser's local extension storage and is never sent anywhere.
+1. Bump `"version"` in `extension/manifest.json`.
+2. Run `npm run package`.
+3. Upload `dist/countwise-<version>.zip` in the Edge Add-ons dashboard (and the Chrome Web Store, once it's listed there).
 
 ## Roadmap
 
-- Count history
-- Notification when the exam timer runs out while the popup is closed
-- More modes (TOEFL, SEO meta description, LinkedIn post, and others)
-- Settings page (reading speed, stop words)
-- Firefox build
-- Chrome Web Store and Edge Add-ons listings
+- [ ] Chrome Web Store listing
+- [ ] Count history
+- [ ] Notification when the exam timer ends while the popup is closed
+- [ ] More modes: TOEFL, SEO meta description, LinkedIn post
+- [ ] Settings for reading speed and ignored words
+- [ ] Firefox version
+
+## Contributing
+
+Bug reports and ideas are welcome. Please [open an issue](https://github.com/IbrahimTEslim/word-counter-extension/issues). For code changes, run `npm test` before opening a pull request.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 Ibrahim Isleem
