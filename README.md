@@ -133,15 +133,6 @@ toefl: {
 2. Run `npm run package`.
 3. Upload `dist/countwise-<version>.zip` in the Edge Add-ons dashboard (and the Chrome Web Store, once it's listed there).
 
-## Roadmap
-
-- [ ] Chrome Web Store listing
-- [ ] Count history
-- [ ] Notification when the exam timer ends while the popup is closed
-- [ ] More modes: TOEFL, SEO meta description, LinkedIn post
-- [ ] Settings for reading speed and ignored words
-- [ ] Firefox version
-
 ## Contributing
 
 Bug reports and ideas are welcome. Please [open an issue](https://github.com/IbrahimTEslim/word-counter-extension/issues). For code changes, run `npm test` before opening a pull request.
