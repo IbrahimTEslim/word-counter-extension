@@ -12,9 +12,9 @@
 ![No tracking](https://img.shields.io/badge/data-stays_on_your_device-14a053)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-<a href="Countwise-promo-with-sound.mp4"><img src="docs/countwise-film.jpg" alt="Watch the 28-second Countwise film" width="800"></a>
+<a href="https://youtu.be/eM5vF9Idsxg"><img src="docs/countwise-film.jpg" alt="Watch the 28-second Countwise film" width="800"></a>
 
-[**Watch the 28-second film**](Countwise-promo-with-sound.mp4) · [Download](Countwise-promo-with-sound.mp4?raw=true)
+[**Watch the 28-second film**](https://youtu.be/eM5vF9Idsxg) · [Download](Countwise-promo-with-sound.mp4?raw=true)
 
 </div>
 
