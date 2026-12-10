@@ -12,9 +12,9 @@
 ![No tracking](https://img.shields.io/badge/data-stays_on_your_device-14a053)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-<img src="docs/popup-light.png" width="300" alt="Countwise in light mode, IELTS Task 2">
-&nbsp;&nbsp;
-<img src="docs/popup-dark.png" width="300" alt="Countwise in dark mode, IELTS Task 1">
+<a href="Countwise-promo-with-sound.mp4"><img src="docs/countwise-film.jpg" alt="Watch the 28-second Countwise film" width="800"></a>
+
+[**Watch the 28-second film**](Countwise-promo-with-sound.mp4) · [Download](Countwise-promo-with-sound.mp4?raw=true)
 
 </div>
 
@@ -29,6 +29,14 @@
 - **Any language.** Arabic, Chinese, Japanese and other languages count correctly, not just English.
 
 ## Features
+
+<div align="center">
+
+<img src="docs/popup-light.png" width="300" alt="Countwise in light mode, IELTS Task 2">
+&nbsp;&nbsp;
+<img src="docs/popup-dark.png" width="300" alt="Countwise in dark mode, IELTS Task 1">
+
+</div>
 
 ### Live stats
 Words · characters (with and without spaces) · sentences · paragraphs · unique words · reading time · speaking time · readability score · average word and sentence length · your most-used words
